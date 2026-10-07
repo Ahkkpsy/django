@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+
+    <link rel="stylesheet" type="text/css" href="{% static 'styles.css' %}">
+
+    <script>
+        function changetask() {
+            document.getElementById('h1').innerHTML =
+                "Thanks for checking it out!";
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1 id="h1">Welcome to the Profile Page</h1>
+
+    <button onclick="changetask()">Change Task</button>
+
+    <h2>Abhid Haroon</h2>
+
+    <p>This is a simple profile page for Abhid Haroon.</p>
+
+    <p>
+        I am a B.Tech Computer Science Engineering graduate.
+        I have completed my studies and I am currently focusing on
+        improving my technical skills and preparing myself for a
+        career in the IT field.
+    </p>
+
+    <img src="{% static 'IMG_6334.JPG' %}" alt="Profile Image">
+
+</body>
+
+</html>
