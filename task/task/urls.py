@@ -17,5 +17,7 @@ Including another URLconf
 from django.urls import path
 from lib import views
 urlpatterns = [
-  path('profile name', views.lib)
+  path('profile name', views.lib),
+  path('age', views.age_lib)
+       
 ]
