@@ -1,8 +1,7 @@
 from django import forms
 
-class LoginForm(forms.Form):
+class loginform(forms.form):
     username = forms.CharField()
     email = forms.EmailField()
     age = forms.IntegerField()
     address = forms.CharField()
-    
