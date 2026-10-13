@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>customers</h1>
+<table border="1">
+    <tr>
+    <th>email</th>
+    <th>password</th></tr>
+{%for customer in data %}
+    <tr>
+    <td>{{customer.email}}</td>
+    <td>{{customer.password}}</td>
+</tr>
+{%endfor%}
+</table>
+
+
+
+    <td>{{cust.email}}</td>
+    <td>{{cust.password}}</td>
+
+
+
+
+</body>
+</html>

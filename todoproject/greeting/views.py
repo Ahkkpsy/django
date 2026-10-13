@@ -1,22 +1,27 @@
 from django.shortcuts import render
-from .forms import LoginForm
-from .models import customer 
+from .forms import LoginModelForm
+from .models import customer
 
 def greeting(request):
     if request.method =='POST':
-        form = LoginForm(request.POST)
+        form = LoginModelForm(request.POST)
         if form.is_valid():
-            cust = customer()
-            cust.email = form.cleaned_data['email']
-            cust.password = form.cleaned_data['password']
-            cust.save()
+            cust = form.save()
+            
             return render(request,'form-data.html',{
                 'formdata': request.POST,
                 'message': 'data saved to db'
             })
     
     else:
-        form = LoginForm()
+        form = LoginModelForm()
     
     return render(request,'index.html',{'form':form}) 
            
+           
+def greeting_1(request):
+    data = customer.objects.all()
+    cust = customer.objects.get(pk=2)
+    return render(request,'index_data.html',{'data':data,'cust':cust})
+
+               
