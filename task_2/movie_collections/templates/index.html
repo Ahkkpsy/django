@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>\
+</head>
+<body>
+    <h1> login</h1>
+    {{form.errors}}
+    <form action="" method="POST">
+        {% csrf_token %}
+        <label>movies:</label><br>
+        <input type="text" name ="movies"><br>
+        <label>year:</label><br>
+        <input type="number" name ="year"><br>
+        <label>genre:</label><br>
+        <input type="text" name ="genre"><br>
+        <label>writer:</label><br>
+        <input type="text" name ="writer"><br>
+        <input type="submit" value="submit">
+        
+    </form>
+</body>
+</html>
