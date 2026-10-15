@@ -16,7 +16,7 @@ def greeting(request):
     else:
         form = LoginModelForm()
     
-    return render(request,'index.html',{'form':form}) 
+    return render(request,'index_data.html',{'form':form}) 
            
            
 def greeting_1(request):
@@ -24,4 +24,10 @@ def greeting_1(request):
     cust = customer.objects.get(pk=2)
     return render(request,'index_data.html',{'data':data,'cust':cust})
 
-               
+def aboutus(request):
+    return render(request,'about-us.html')
+def pages(request, title):
+    return render(request,'pages.html',{'title':title})
+def count(request, num):
+    return render(request,'count.html',{'num':num})  
+    
