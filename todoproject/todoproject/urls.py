@@ -8,5 +8,6 @@ urlpatterns = [
   path('count/<int:num>/', views.count,name='count'),
   path('contact_us/', include('contactus.urls')),
   path('login/', RedirectView.as_view(url='/home/')),
+  path('products/',include('products.urls'))
 ]
 
