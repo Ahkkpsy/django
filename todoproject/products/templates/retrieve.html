@@ -12,6 +12,9 @@
     <td>{{product.id}}</td>
     <td>{{ product.name }} </td> 
     <td>{{ product.price }}</td></tr>
+       <td ><a href="{%url 'updateproduct' product.id %}" class="btn btn-success" value="edit" type="submit">Edit</a></td></tr>
+        <td><a href="{%url 'deleteproduct' products.id %}" class="btn btn-success" value="edit" type="submit">Delete</a></td></tr>
+    
      {% endfor %}
     </table>
 
