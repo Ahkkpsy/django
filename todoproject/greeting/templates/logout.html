@@ -1,0 +1,17 @@
+{% extends 'layout/app-layout.html' %}
+{% block 'content' %}
+
+{% if user.is_authenticated %}
+
+<p> you are currently logged in as {{user.username}}.</p>
+<form method="post">
+     {% csrf_token %}
+      <button type="submit">Log Out</button>
+</form>
+
+{% else %}
+<p>
+    you are not currently logged in.
+</p>
+{% endif %}
+{% endblock %}

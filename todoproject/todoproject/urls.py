@@ -7,7 +7,10 @@ urlpatterns = [
   path('pages/<str:title>/', views.pages,name='pages'),
   path('count/<int:num>/', views.count,name='count'),
   path('contact_us/', include('contactus.urls')),
-  path('login/', RedirectView.as_view(url='/home/')),
-  path('products/',include('products.urls'))
+  path('products/',include('products.urls')),
+  path('signup/',views.signup_page,name='signup'),
+  path('login/',views.login_page,name='login'),
+  path('logout/', views.logout_view,name='logout'),
+  
 ]
 
