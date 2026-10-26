@@ -1,0 +1,23 @@
+$kind: http-request
+name: ""
+url: http://127.0.0.1:8000/signup/
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: username
+      value: alex
+      description: ""
+      disabled: false
+    - type: text
+      key: password1
+      value: qwerty_123
+      description: ""
+      disabled: false
+    - type: text
+      key: password2
+      value: qwerty_123
+      description: ""
+      disabled: false
+order: 1000
