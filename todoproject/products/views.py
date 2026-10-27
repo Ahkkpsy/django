@@ -3,9 +3,11 @@ from django.core.paginator import Paginator
 from .forms import ProductForm
 from .models import products
 from django.http import HttpResponse
-from django.template.loader import get_template
+from django.template.loader import get_template,render_to_string
 from xhtml2pdf import pisa
 from io import BytesIO
+from django.utils.html import strip_tags
+from django.core.mail import send_mail
 
 
 def product_create(request):
@@ -73,3 +75,14 @@ def generate_pdf(request,pk):
         return response
     
 #EMAIL
+def send_product_email(request,pk):
+    product = products.objects.get(pk=pk)
+    
+    subject = f"new product : {product.name}"
+    
+    from_email = "user123@gmail.com"
+    receipient_list = ['your mailtrap_inbox@mailtrap.io']
+    html_message = render_to_string('product_email.html',{'product':product})
+    plain_message = strip_tags(html_message)
+    send_mail(subject,plain_message,from_email,receipient_list,html_message=html_message)
+    return HttpResponse('email sent successfully')

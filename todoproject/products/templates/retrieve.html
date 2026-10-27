@@ -15,7 +15,8 @@
        <td ><a href="{%url 'updateproduct' product.id %}" class="btn btn-success" value="edit" type="submit">Edit</a></td></tr>
         <td><a href="{%url 'deleteproduct' product.id %}" class="btn btn-success" value="edit" type="submit">Delete</a></td></tr>
         <td><a href="{%url 'generate_pdf' product.id %}" class="btn btn-success" value="edit" type="submit">Pdf</a></td></tr>
-     {% endfor %}
+        <td><a href="{%url 'send_product_email' product.id %}" class="btn btn-success" value="edit" type="submit">mail</a></td></tr>
+        {% endfor %}
     </table>
 
     </tr>
