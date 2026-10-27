@@ -147,3 +147,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 
+EMAIL_HOST = 'sandbox.smtp.mailtrap.io'
+EMAIL_HOST_USER = '9a37b4353f2ec3'
+EMAIL_HOST_PASSWORD = '6236dd6cb3998d'
+EMAIL_PORT = '2525'

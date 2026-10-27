@@ -13,8 +13,8 @@
     <td>{{ product.name }} </td> 
     <td>{{ product.price }}</td></tr>
        <td ><a href="{%url 'updateproduct' product.id %}" class="btn btn-success" value="edit" type="submit">Edit</a></td></tr>
-        <td><a href="{%url 'deleteproduct' products.id %}" class="btn btn-success" value="edit" type="submit">Delete</a></td></tr>
-    
+        <td><a href="{%url 'deleteproduct' product.id %}" class="btn btn-success" value="edit" type="submit">Delete</a></td></tr>
+        <td><a href="{%url 'generate_pdf' product.id %}" class="btn btn-success" value="edit" type="submit">Pdf</a></td></tr>
      {% endfor %}
     </table>
 

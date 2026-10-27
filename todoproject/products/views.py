@@ -1,7 +1,12 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect,get_object_or_404
 from django.core.paginator import Paginator
 from .forms import ProductForm
 from .models import products
+from django.http import HttpResponse
+from django.template.loader import get_template
+from xhtml2pdf import pisa
+from io import BytesIO
+
 
 def product_create(request):
     if request.method =='POST':
@@ -47,3 +52,24 @@ def listing(request):
     page_obj = paginator.get_page(page_number)
 
     return render(request, 'list.html', {'page_obj': page_obj}) 
+
+
+#PDF 
+def generate_pdf(request,pk):
+    
+    product = get_object_or_404(products,pk=pk)
+    template = get_template('product_pdf.html')
+    html =template.render({'product':product})
+    
+    buffer = BytesIO()
+    
+    pisa_status = pisa.CreatePDF(html,dest=buffer)
+    
+    if pisa_status.err:
+        return HttpResponse('PDF creqation errror!')
+    else:
+        response = HttpResponse(buffer.getvalue(), content_type='application/pdf')
+        response['Content-Disposition'] = 'attachment; filename="{}.pdf"'.format(product.name)
+        return response
+    
+#EMAIL
