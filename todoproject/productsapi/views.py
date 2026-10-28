@@ -7,6 +7,10 @@ from rest_framework import status
 from django.contrib.auth import authenticate
 from django.contrib.auth.forms import UserCreationForm
 from rest_framework.authtoken.models import Token
+from .serializers import ProductSerializer
+from products.models import products
+from products.forms import ProductForm
+
 
 @csrf_exempt
 @api_view(['GET'])
@@ -40,3 +44,18 @@ def login(request):
                         status=HTTP_404_NOT_FOUND)
     token, _ = Token.objects.get_or_create(user=user)
     return Response({'token': token.key},status=HTTP_200_OK)
+
+
+#api CRUD CREATE
+from products.forms import ProductForm
+@api_view(['POST'])
+@permission_classes((AllowAny,))
+def create_product(request):
+    form = ProductForm(request.POST)
+    if form.is_valid():
+        product = form.save()
+        return Response({'id': product.id}, status=status.HTTP_201_CREATED)
+    return Response(form.errors, status=status.HTTP_400_BAD_REQUEST)
+
+#api READ 
+

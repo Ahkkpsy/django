@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'productsapi',
     'rest_framework',
     'rest_framework.authtoken',
+    'filemaker',
 ]
 
 
@@ -136,6 +137,9 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
+import os
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_URL = 'media/'
 
 STATIC_URL = 'static/'
 
@@ -151,3 +155,6 @@ EMAIL_HOST = 'sandbox.smtp.mailtrap.io'
 EMAIL_HOST_USER = '9a37b4353f2ec3'
 EMAIL_HOST_PASSWORD = '6236dd6cb3998d'
 EMAIL_PORT = '2525'
+
+
+
