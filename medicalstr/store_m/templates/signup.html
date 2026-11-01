@@ -1,0 +1,19 @@
+
+{% extends 'layout/app-layout.html' %}
+
+{% block content %}
+
+<h1>SIGNUP PAGE</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Signup</button>
+</form>
+
+<p>Already registered?</p>
+<a href="{% url 'login' %}">Login</a>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+
+{% extends 'layout/app-layout.html' %}
+
+{% block content %}
+
+<h2>Delete Medicine</h2>
+
+<p>Are you sure you want to delete {{ dproduct.medicine_name }}?</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+</form>
+
+<a href="{% url 'retrieveproduct' %}">Cancel</a>
+
+{% endblock %}

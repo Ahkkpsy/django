@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Test</title>
+</head>
+<body>
+
+{% extends 'layout/app-layout.html' %}
+
+{% block content %}
+
+<h1>LOGIN PAGE</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Login</button>
+</form>
+
+<a href="{% url 'signup' %}">Create Account</a>
+
+{% endblock %}
+</body>
+</html>

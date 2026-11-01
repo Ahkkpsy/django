@@ -1,0 +1,39 @@
+
+{% extends 'layout/app-layout.html' %}
+
+{% block content %}
+
+<h2>Medicine Dashboard</h2>
+
+<a href="{% url 'product_create' %}">Add Medicine</a>
+
+<form method="GET">
+    <input type="text" name="search" placeholder="Search medicine"
+           value="{{ search }}">
+    <button type="submit">Search</button>
+</form>
+
+{% for medicine in page_obj %}
+    <h3>{{ medicine.medicine_name }}</h3>
+    <p>{{ medicine.description }}</p>
+    <p>Price: ₹{{ medicine.price }}</p>
+    <p>Stock: {{ medicine.stock }}</p>
+
+    <a href="{% url 'product_update' medicine.id %}">Edit</a>
+    <a href="{% url 'product_delete' medicine.id %}">Delete</a>
+    <hr>
+{% empty %}
+    <p>No medicines found.</p>
+{% endfor %}
+
+{% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}&search={{ search }}">Previous</a>
+{% endif %}
+
+Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+
+{% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}&search={{ search }}">Next</a>
+{% endif %}
+
+{% endblock %}
