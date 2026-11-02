@@ -4,37 +4,32 @@
 <table border="1">
     <tr><th>id</th>
         <th>medicine_name</th>
-        <th>price</th></tr>
         <th>stock</th>
-    {%for products in page_obj%}
+        <th>time</th>
+        <th>actions</th>
+    </tr>
+        {%for products in page_obj%}
     <tr>
     <td>{{products.id}}</td>
     <td>{{ products.medicine_name }} </td> 
-    <td>{{ products.price }}</td>
     <td>{{ products.stock }}</td>
+    <td>{{ products.added_time|date:"d-m-Y H:i:s" }}</td>
      <td ><a href="{%url 'updateproduct' products.id %}" class="btn btn-success" value="edit" type="submit">Edit</a></td>
       <td><a href="{%url 'deleteproduct' products.id %}" class="btn btn-success" value="edit" type="submit">Delete</a></td></tr>
     {% endfor %}
 
     <nav aria-label="Page navigation example" style="margin:auto;">
-        {% if page_obj.has_previous %}
-            
-                <a href="?page=1" class="page-link">&laquo; first</a>
-                <a href="?page={{ page_obj.previous_page_number }}" class="page-link" aria-label="previous">&laquo; previous</a>
-        {% endif %}
+          {% if page_obj.has_previous %}
+        <a href="?page=1">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
 
-        {% for page_number in page_obj.paginator.get_elided_page_range %}
-            {% if page_obj.number == page_number %}
-                    <span class="page-link">{{ page_number }}</span>
-            {% else %}
-                    <a href="?page={{ page_number }}" class="page-link">{{ page_number }}</a>
-            {% endif %}
-        {% endfor %}
+    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
 
-        {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}" class="page-link">next &raquo;</a>
-                <a href="?page={{ page_obj.paginator.num_pages }}" class="page-link">last &raquo;</a>
-        {% endif %}
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+    {% endif %}
 </nav>
 {% endblock %}
     </table> 

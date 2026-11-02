@@ -10,8 +10,7 @@ def signup_page(request):
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
         if form.is_valid():
-            form.save()  # Save the new user
-            # Redirect to login page after successful signup
+            form.save()  
             return redirect('login')
     else:
         form = UserCreationForm()
